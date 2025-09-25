@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Умный бот для автоматизации воронки продаж ОКК</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #1d1d1f;
+            background-color: #ffffff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background-color: #ffffff;
+            padding: 80px 0;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            letter-spacing: -0.05em;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            color: #1d1d1f;
+        }
+
+        .hero p {
+            font-size: 1.375rem;
+            color: #6e6e73;
+            max-width: 600px;
+            margin-bottom: 50px;
+        }
+
+        /* Apple-style buttons */
+        .cta-button {
+            display: inline-block;
+            background-color: #007aff;
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.125rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        .cta-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .cta-button.secondary {
+            background-color: transparent;
+            color: #007aff;
+            border: 2px solid #007aff;
+        }
+
+        .cta-button.secondary:hover {
+            background-color: #007aff;
+            color: white;
+        }
+
+        /* Section styling */
+        .section {
+            padding: 80px 0;
+            border-bottom: 1px solid #f5f5f7;
+        }
+
+        .section h2 {
+            font-size: 2.75rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #1d1d1f;
+            text-align: center;
+        }
+
+        .section h3 {
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+        }
+
+        .section p {
+            font-size: 1.125rem;
+            color: #6e6e73;
+            margin-bottom: 20px;
+        }
+
+        /* Problem section */
+        .problem-list {
+            list-style: none;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .problem-list li {
+            font-size: 1.125rem;
+            color: #6e6e73;
+            padding: 15px 0;
+            border-bottom: 1px solid #f5f5f7;
+        }
+
+        /* Solution grid */
+        .solution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin: 50px 0;
+        }
+
+        .solution-card {
+            background-color: #f5f5f7;
+            border-radius: 18px;
+            padding: 40px 30px;
+        }
+
+        .solution-card h4 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1d1d1f;
+        }
+
+        .solution-card ul {
+            list-style: none;
+        }
+
+        .solution-card li {
+            font-size: 1rem;
+            color: #6e6e73;
+            padding: 8px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .solution-card li:before {
+            content: '•';
+            color: #007aff;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Benefits section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .benefit-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .benefit-item h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1d1d1f;
+        }
+
+        .benefit-item p {
+            font-size: 1rem;
+            color: #6e6e73;
+        }
+
+        /* Timeline */
+        .timeline {
+            max-width: 800px;
+            margin: 50px auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 40px;
+            padding: 30px;
+            background-color: #f5f5f7;
+            border-radius: 18px;
+        }
+
+        .timeline-number {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background-color: #007aff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 20px;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #1d1d1f;
+        }
+
+        .timeline-content p {
+            font-size: 1rem;
+            color: #6e6e73;
+            margin-bottom: 10px;
+        }
+
+        /* Price section */
+        .price-section {
+            background-color: #f5f5f7;
+            text-align: center;
+        }
+
+        .price-card {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 18px;
+            padding: 50px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .price {
+            font-size: 4rem;
+            font-weight: 700;
+            color: #1d1d1f;
+            margin-bottom: 20px;
+        }
+
+        .price-includes {
+            text-align: left;
+            margin: 30px 0;
+        }
+
+        .price-includes ul {
+            list-style: none;
+        }
+
+        .price-includes li {
+            padding: 10px 0;
+            color: #6e6e73;
+            position: relative;
+            padding-left: 30px;
+        }
+
+        .price-includes li:before {
+            content: '✓';
+            color: #007aff;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Contact section */
+        .contact-section {
+            text-align: center;
+            background-color: #1d1d1f;
+            color: white;
+        }
+
+        .contact-section h2 {
+            color: white;
+        }
+
+        .contact-section p {
+            color: #a1a1a6;
+        }
+
+        .contact-info {
+            margin: 40px 0;
+        }
+
+        .contact-info p {
+            font-size: 1.125rem;
+            margin: 10px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .timeline-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .timeline-number {
+                margin: 0 auto 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Умный бот для автоматизации воронки продаж</h1>
+            <p>Единый диагностический продукт для ОКК. Фильтрация лидов, демонстрация экспертизы и автоматизация первичного взаимодействия с клиентами.</p>
+            <div>
+                <a href="#price" class="cta-button">Узнать стоимость</a>
+                <a href="#solution" class="cta-button secondary">Подробнее о решении</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section" id="problem">
+        <div class="container">
+            <h2>Проблемы, которые мы решаем</h2>
+            <ul class="problem-list">
+                <li>Необходимость фильтрации и квалификации входящего потока лидов</li>
+                <li>Демонстрация технологических возможностей потенциальным клиентам</li>
+                <li>Автоматизация первичного взаимодействия с клиентами</li>
+                <li>Сбор информации о потребностях клиентов для передачи менеджерам</li>
+                <li>Переход от консалтинга к фокусированному позиционированию как "умный контроль"</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section" id="solution">
+        <div class="container">
+            <h2>Предлагаемое решение</h2>
+            <p style="text-align: center; font-size: 1.375rem; margin-bottom: 50px;">Единый Диагностический Продукт (ЕДП) — умный бот-консультант</p>
+            
+            <div class="solution-grid">
+                <div class="solution-card">
+                    <h4>Основной функционал</h4>
+                    <ul>
+                        <li>Презентация услуг и технологических возможностей</li>
+                        <li>Диагностика отделов продаж через чек-листы</li>
+                        <li>Анализ аудиозаписей звонков с рекомендациями</li>
+                        <li>Сбор информации о клиентах</li>
+                        <li>Интеграция с CRM АМА</li>
+                    </ul>
+                </div>
+                
+                <div class="solution-card">
+                    <h4>Технические возможности</h4>
+                    <ul>
+                        <li>Работа в Telegram и на сайте</li>
+                        <li>Обработка текста, голоса и файлов</li>
+                        <li>База знаний с чек-листами и материалами</li>
+                        <li>Расширение на другие платформы</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section">
+        <div class="container">
+            <h2>Ценности и выгоды</h2>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <h4>60-70%</h4>
+                    <p>Снижение нагрузки на менеджеров за счет автоматизации квалификации лидов</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h4>24/7</h4>
+                    <p>Круглосуточная работа без потери потенциальных клиентов</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h4>40-50%</h4>
+                    <p>Увеличение конверсии входящих заявок</p>
+                </div>
+                
+                <div class="benefit-item">
+                    <h4>100+</h4>
+                    <p>Лидов в месяц без дополнительного персонала</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="section">
+        <div class="container">
+            <h2>Этапы реализации</h2>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h4>Проектирование и настройка</h4>
+                        <p><strong>1-2 недели</strong></p>
+                        <p>Анализ базы знаний, создание логики диалогов, настройка интеграции с CRM АМА, подготовка тестовой версии</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h4>Разработка основного функционала</h4>
+                        <p><strong>2-3 недели</strong></p>
+                        <p>Создание бота для Telegram, внедрение модуля анализа аудио, интеграция чек-листов и базы знаний</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h4>Создание веб-версии</h4>
+                        <p><strong>1 неделя</strong></p>
+                        <p>Адаптация бота для сайта, интеграция с веб-интерфейсом, синхронизация с Telegram-версией</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <div class="timeline-content">
+                        <h4>Тестирование и запуск</h4>
+                        <p><strong>1 неделя</strong></p>
+                        <p>Тестирование всех сценариев, обучение команды работе с ботом, запуск и мониторинг</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <p style="font-size: 1.25rem;"><strong>Общий срок проекта: 5-6 недель</strong></p>
+                <p>Запуск в работу до конца октября 2025</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Section -->
+    <section class="section price-section" id="price">
+        <div class="container">
+            <h2>Стоимость проекта</h2>
+            
+            <div class="price-card">
+                <div class="price">150 000₽</div>
+                <p style="font-size: 1.25rem; margin-bottom: 30px;">Полная разработка и запуск</p>
+                
+                <div class="price-includes">
+                    <h4>В стоимость включено:</h4>
+                    <ul>
+                        <li>Полная разработка бота для Telegram и сайта</li>
+                        <li>Интеграция с CRM АМА</li>
+                        <li>Настройка модуля анализа аудио</li>
+                        <li>База знаний и все сценарии диалогов</li>
+                        <li>Тестирование и запуск</li>
+                        <li>Обучение команды</li>
+                    </ul>
+                </div>
+                
+                <p style="margin: 30px 0; color: #6e6e73;">Ежемесячное обслуживание: 1 000₽</p>
+                <p style="margin-bottom: 30px; color: #6e6e73;">Оплата: 50% при подписании договора, 50% при сдаче проекта</p>
+                
+                <a href="#contact" class="cta-button">Начать проект</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <h2>Готовы начать?</h2>
+            <p>Мы готовы приступить к разработке сразу после согласования технического задания</p>
+            
+            <div class="contact-info">
+                <p><strong>Следующие шаги:</strong></p>
+                <p>1. Согласование коммерческого предложения</p>
+                <p>2. Встреча во вторник 29 сентября в 9:00 для детального обсуждения ТЗ</p>
+                <p>3. Подписание договора и старт разработки</p>
+            </div>
+            
+            <div style="margin: 50px 0;">
+                <p><strong>Контакты:</strong></p>
+                <p>Георгий (руководитель проекта)</p>
+                <p>Telegram: [указать контакт]</p>
+                <p>Email: [указать email]</p>
+            </div>
+            
+            <a href="mailto:contact@example.com" class="cta-button">Связаться с нами</a>
+            
+            <p style="margin-top: 40px; font-size: 0.875rem;">Предложение действительно до 5 октября 2025 года</p>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
